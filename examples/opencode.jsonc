@@ -1,0 +1,38 @@
+// ============================================
+// OpenCode MCP Configuration Examples
+// Add to ~/.config/opencode/opencode.json under "mcp"
+//
+// Docs: https://opencode.ai/docs/mcp-servers/
+// ============================================
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+
+    // ---- Mode 1: stdio (local) ----
+    // OpenCode spawns the process automatically via stdin/stdout.
+    // No manual startup needed.
+    "my-local-tools": {
+      "type": "local",
+      "command": ["python", "/path/to/mcp-demo/examples/server_stdio.py"],
+      "enabled": true
+    },
+
+    // ---- Mode 2: HTTP (LAN) ----
+    // Start manually first: python examples/server_http.py
+    //
+    // Connect from the same machine:
+    "my-lan-tools-local": {
+      "type": "remote",
+      "url": "http://localhost:9000/mcp",
+      "enabled": true
+    },
+
+    // Connect from another device on the LAN:
+    // (Replace with the server's actual IP address)
+    "my-lan-tools-remote": {
+      "type": "remote",
+      "url": "http://192.168.x.x:9000/mcp",
+      "enabled": false
+    }
+  }
+}
